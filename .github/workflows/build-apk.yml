@@ -31,6 +31,10 @@ jobs:
 
       - name: Extract Android app
         run: unzip -o app.zip -d .
+      - name: Fix Java Kotlin compatibility
+        run: |
+          sed -i 's/VERSION_1_8/VERSION_17/g; s/"1.8"/"17"/g' app/build.gradle.kts
+          grep -nE 'sourceCompatibility|targetCompatibility|jvmTarget' app/build.gradle.kts
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
